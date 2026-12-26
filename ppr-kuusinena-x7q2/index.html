@@ -29,7 +29,7 @@ html{scroll-padding-top:72px}
 nav.top{position:sticky;top:0;z-index:5;background:var(--tar);color:#eee}nav.top .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;min-height:56px}nav.top a{color:#eee;text-decoration:none;padding:8px 12px;border-radius:8px;white-space:nowrap;font-size:15px}nav.top a:hover{background:#3a3d41}nav.top b{color:var(--acc);margin-right:8px;white-space:nowrap;flex:none}nav.top a{flex:none}
 @media(max-width:900px){nav.top{position:static}}
 </style>
-<nav class="top"><div class="wrap"><b>Indy Towers · кровля А, В, С</b><a href="#pirog">Пирог</a><a href="#grafik">График</a><a href="#normy">Нормы на день</a><a href="#brigady">Бригады</a><a href="#materialy">Материалы</a><a href="#cheklisty">Чек-листы</a><a href="#sdacha">Акты</a></div></nav>
+<nav class="top"><div class="wrap"><b>Indy Towers · кровля А, В, С</b><a href="#pirog">Пирог</a><a href="#grafik">График</a><a href="#normy">Нормы на день</a><a href="#brigady">Бригады</a><a href="#materialy">Материалы</a><a href="#cheklisty">Чек-листы</a><a href="#otchet">Отчёт за смену</a><a href="#sdacha">Акты</a></div></nav>
 
 <style>
 .hero{background:var(--tar);color:#f1efe9;padding:28px 0 36px}.hero .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -117,6 +117,25 @@ figure{margin:16px 0 0}figure img,figure svg{width:100%;height:auto;display:bloc
 <p class="mute" style="max-width:72ch">Количество — из ведомости заказчика, уже с коэффициентом расхода. Давальческое получаем у заказчика по накладной М-15 и списываем по этим нормам — перерасход придётся объяснять. Своё — закупает снабжение МАЛЬМА. Упаковка указана типовая: сверить с тем, что пришло на склад.</p>
 <div class="tabs" id="mtabs"></div>
 <div class="scroll"><table class="tb" id="mattb" style="min-width:760px"></table></div>
+</div></section>
+<style>
+#otchet input[type=number],#otchet input[type=text],#otchet textarea{width:100%;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;font:inherit;font-size:15px}
+#otchet textarea{min-height:64px}#otchet .rf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}#otchet label.l{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+#otchet .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}#otchet .st{margin-top:10px;font-size:14px}#otchet .hist li{font-size:14px;margin:4px 0}
+.okc{color:var(--ok)}.wq{color:var(--acc2)}
+@media(max-width:800px){#otchet .rf{grid-template-columns:1fr 1fr}}
+</style>
+<section id="otchet"><div class="wrap">
+<h2>Отчёт за смену — вечером одной кнопкой</h2>
+<p class="mute" style="max-width:74ch">Прораб вечером переносит отметки с бумажных листов: сколько сделано по факту, сколько было людей, выполнен ли план. Отчёт сохраняется на этом компьютере. Дальше его можно сохранить файлом, отправить письмом в офис или в MALMA ERP, если есть интернет. Если интернета нет, отчёт встанет в очередь и уйдёт сам, когда связь появится. Для этого эта страница должна быть открыта.</p>
+<div class="ctl"><label for="rd" class="mute">День графика</label><input id="rd" type="number" min="1" max="90" value="1" style="width:84px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)"><span id="rdd" class="mute small"></span></div>
+<div class="rf"><div><label class="l" for="rfo">Прораб</label><input id="rfo" type="text" placeholder="Фамилия И.О."></div><div><label class="l" for="rwe">Погода, t °C</label><input id="rwe" type="text" placeholder="−5, снег"></div><div><label class="l" for="rpp">Людей на объекте всего</label><input id="rpp" type="number" min="0"></div><div><label class="l" for="rfoto">Фото листов</label><input id="rfoto" type="text" placeholder="отправлено в WhatsApp / нет"></div></div>
+<div class="scroll"><table class="tb" id="rtb" style="min-width:900px"></table></div>
+<div class="rf" style="grid-template-columns:1fr 1fr"><div><label class="l" for="rpr">Проблемы, простои, нехватка материала</label><textarea id="rpr"></textarea></div><div><label class="l" for="rpl">План на завтра / что нужно от офиса</label><textarea id="rpl"></textarea></div></div>
+<div class="btns"><button type="button" id="rsave">Сохранить черновик</button><button type="button" id="rfile">Сохранить отчёт файлом</button><button type="button" id="rmail">Письмо в офис</button><button type="button" id="rcopy">Скопировать текст (WhatsApp)</button><button type="button" id="rerp" style="background:var(--acc);border-color:var(--acc);color:#fff">Отправить в MALMA ERP</button></div>
+<div class="st" id="rst" aria-live="polite"></div>
+<details style="margin-top:14px"><summary class="mute">Отправленные отчёты и настройки</summary><ul class="hist" id="rhist"></ul>
+<div class="rf" style="grid-template-columns:2fr 1fr 1fr"><div><label class="l" for="rurl">Адрес приёма отчётов в MALMA ERP</label><input id="rurl" type="text" placeholder="https://… (заполнит офис)"></div><div><label class="l" for="rkey">Ключ прораба</label><input id="rkey" type="text" placeholder="выдаёт офис"></div><div><label class="l" for="rmto">Почта офиса</label><input id="rmto" type="text" value="d.stankevich@malmastroy.ru"></div></div></details>
 </div></section>
 <style>.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.acts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}@media(max-width:800px){.acts{grid-template-columns:1fr}}</style>
 <section id="sdacha" style="background:var(--card)"><div class="wrap">
@@ -356,7 +375,43 @@ $('dn').addEventListener('input',dayInfo);$('d0').addEventListener('change',dayI
 $('dnp').onclick=()=>printSheets(daySheets(Math.max(1,Math.min(90,+$('dn').value||1))));
 document.addEventListener('click',e=>{const b=e.target.closest('button.sp');if(!b)return;const k=b.dataset.k,op=b.dataset.op;const bi=D.findIndex(x=>x[4]===op&&x[0].startsWith(k+' ·'));printSheets([{op,k,bi:bi>=0&&NV[bi]?bi:null,day:bi>=0?D[bi][2]:null}])});
 
-acts();norms();matsT('Все');dayInfo();lay();gantt();show('prep');loop();
+/* ---------- shift report ---------- */
+const OBJ={code:'kuusinena-2319-smr',name:'ЖК Indy Towers, ул. Куусинена — кровля корпусов А, В, С',customer:'ООО «МС Строй»',contractor:'ООО «МАЛЬМА»'};
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(_){return null}};
+const iso=n=>{const d=new Date($('d0').value+'T00:00');d.setDate(d.getDate()+n-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function rLines(d){const out=[];D.forEach((x,i)=>{if(d<x[2]||d>x[3]||x[4]==='podacha')return;const v=NV[i];const k=(x[0].match(/^([АВС]) ·/)||[,'общ.'])[1];const dd=x[3]-x[2]+1;
+ if(v)v.l.forEach((l,j)=>out.push({id:i+'_'+j,brigade:x[1]==='all'?'Все':'Б'+x[1][1]+' '+B[x[1]].n,korpus:k,work:l[0],unit:l[2],plan:+(l[1]/dd).toFixed(1),people_plan:v.c}));
+ else out.push({id:i+'_0',brigade:x[1]==='all'?'Все':'Б'+x[1][1]+' '+B[x[1]].n,korpus:k,work:x[0],unit:'',plan:null,people_plan:null})});return out}
+const rk=d=>'kuus-rep-'+d;
+function rRender(){const d=Math.max(1,Math.min(90,+$('rd').value||1));$('rdd').textContent=dt0(d);const L=rLines(d);const sv=LS(rk(d))||{};
+ ['rfo','rwe','rpp','rfoto','rpr','rpl'].forEach(id=>{$(id).value=(sv.f||{})[id]??(id==='rfo'?(LS('kuus-foreman')||''):'')});
+ $('rtb').innerHTML='<tr><th>Бригада</th><th>Корп.</th><th class="l">Работа</th><th>План</th><th style="width:110px">Факт</th><th style="width:80px">Людей</th><th>План вып.</th><th class="l" style="width:24%">Причина / замечание</th></tr>'+(L.length?L.map(r=>{const o=(sv.r||{})[r.id]||{};return `<tr data-id="${r.id}"><td class="l">${esc(r.brigade)}</td><td>${esc(r.korpus)}</td><td class="l">${esc(r.work)}</td><td>${r.plan!=null?fm(r.plan,1)+' '+r.unit:'—'}</td><td><input type="number" step="0.1" min="0" data-f="fact" value="${o.fact??''}" aria-label="Факт ${esc(r.work)}"></td><td><input type="number" min="0" data-f="people" value="${o.people??''}" placeholder="${r.people_plan??''}" aria-label="Людей"></td><td><input type="checkbox" data-f="done" ${o.done?'checked':''} aria-label="План выполнен" style="width:22px;height:22px"></td><td><input type="text" data-f="note" value="${esc(o.note??'')}" aria-label="Замечание"></td></tr>`}).join(''):'<tr><td colspan="8" class="l">В этот день работ по графику нет</td></tr>');rHist()}
+function rCollect(){const d=Math.max(1,Math.min(90,+$('rd').value||1));const L=rLines(d);const f={};['rfo','rwe','rpp','rfoto','rpr','rpl'].forEach(id=>f[id]=$(id).value);const r={};
+ document.querySelectorAll('#rtb tr[data-id]').forEach(tr=>{const o={};tr.querySelectorAll('[data-f]').forEach(i=>o[i.dataset.f]=i.type==='checkbox'?i.checked:i.value);r[tr.dataset.id]=o});
+ LS(rk(d),{f,r});if(f.rfo)LS('kuus-foreman',f.rfo);
+ const ck={};Object.keys(st).filter(k=>st[k]).forEach(k=>{const[op,i]=k.split('_');(ck[op]=ck[op]||[]).push(+i+1)});
+ return {format:'malma.site-report/1',object:OBJ,date:iso(d),day:d,foreman:f.rfo,weather:f.rwe,people_total:f.rpp===''?null:+f.rpp,sheet_photos:f.rfoto,
+  works:L.map(l=>{const o=r[l.id]||{};return {brigade:l.brigade,korpus:l.korpus,work:l.work,unit:l.unit,plan:l.plan,fact:o.fact===''||o.fact==null?null:+o.fact,people_plan:l.people_plan,people_fact:o.people===''||o.people==null?null:+o.people,plan_done:!!o.done,note:o.note||''}}),
+  issues:f.rpr,tomorrow:f.rpl,checklist_steps_done:ck,created_at:new Date().toISOString(),source:location.protocol==='file:'?'offline':'web'}}
+function rText(R){return `Отчёт за смену ${R.date.split('-').reverse().join('.')} (день ${R.day})\n${R.object.name}\nПрораб: ${R.foreman||'—'} · погода: ${R.weather||'—'} · людей всего: ${R.people_total??'—'}\n\n`+R.works.map(w=>`${w.korpus} · ${w.work}: план ${w.plan??'—'} ${w.unit}, факт ${w.fact??'—'} ${w.unit}, людей ${w.people_fact??'—'}${w.plan_done?' ✓':' ✗'}${w.note?' — '+w.note:''}`).join('\n')+`\n\nПроблемы: ${R.issues||'нет'}\nНа завтра: ${R.tomorrow||'—'}\nФото листов: ${R.sheet_photos||'—'}`}
+const say=(t,c)=>{$('rst').innerHTML=`<span class="${c||''}">${esc(t)}</span>`};
+function rHist(){const h=LS('kuus-rep-hist')||[];const q=LS('kuus-rep-queue')||[];$('rhist').innerHTML=(q.length?`<li class="wq">В очереди на отправку в ERP: ${q.map(x=>x.date).join(', ')}</li>`:'')+(h.slice(-15).reverse().map(x=>`<li>${esc(x.date)} — ${esc(x.how)} · ${new Date(x.at).toLocaleString('ru-RU')}</li>`).join('')||'<li class="mute">Пока ничего не отправлялось</li>')}
+const hist=(R,how)=>{const h=LS('kuus-rep-hist')||[];h.push({date:R.date,how,at:Date.now()});LS('kuus-rep-hist',h);rHist()};
+async function saveFile(name,text,mime){const data=new TextEncoder().encode(text);if(DLS){try{await DLS.save({filename:name,data,mimeType:mime});return true}catch(_){return false}}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);return true}
+async function erpSend(R){const url=(LS('kuus-erp-url')||'').trim();if(!url)throw new Error('nourl');const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-Malma-Key':LS('kuus-erp-key')||''},body:JSON.stringify(R)});if(!r.ok)throw new Error('http '+r.status);return true}
+async function flushQueue(){let q=LS('kuus-rep-queue')||[];if(!q.length||!navigator.onLine)return;const left=[];for(const R of q){try{await erpSend(R);hist(R,'MALMA ERP (из очереди)')}catch(_){left.push(R)}}LS('kuus-rep-queue',left);rHist();if(q.length>left.length)say('Отчёты из очереди отправлены в MALMA ERP: '+(q.length-left.length),'okc')}
+addEventListener('online',flushQueue);setInterval(flushQueue,120000);
+['rurl','rkey','rmto'].forEach(id=>{const k={rurl:'kuus-erp-url',rkey:'kuus-erp-key',rmto:'kuus-office-mail'}[id];const v=LS(k);if(v!=null)$(id).value=v;$(id).addEventListener('change',()=>LS(k,$(id).value.trim()))});
+$('rd').addEventListener('input',rRender);$('d0').addEventListener('change',rRender);
+$('rsave').onclick=()=>{rCollect();say('Черновик сохранён на этом компьютере','okc')};
+$('rfile').onclick=async()=>{const R=rCollect();const ok=await saveFile(`Отчет Куусинена ${R.date} день ${R.day}.json`,JSON.stringify(R,null,1),'application/json');await saveFile(`Отчет Куусинена ${R.date} день ${R.day}.txt`,rText(R),'text/plain');if(ok){hist(R,'файл');say('Сохранено два файла: .json — для загрузки в MALMA ERP, .txt — для чтения. Отправьте их в офис.','okc')}};
+$('rmail').onclick=()=>{const R=rCollect();const to=$('rmto').value.trim()||'d.stankevich@malmastroy.ru';const t=rText(R);const a=document.createElement('a');a.href=`mailto:${to}?subject=${encodeURIComponent('Отчёт за смену Куусинена '+R.date)}&body=${encodeURIComponent(t.slice(0,1800))}`;a.target='_blank';a.click();hist(R,'письмо');say('Открыто письмо в почтовой программе — проверьте и нажмите «Отправить». Файл .json можно приложить кнопкой «Сохранить отчёт файлом».')};
+$('rcopy').onclick=async()=>{const R=rCollect();try{await navigator.clipboard.writeText(rText(R));hist(R,'текст скопирован');say('Текст скопирован — вставьте в WhatsApp или почту','okc')}catch(_){say('Не удалось скопировать — сохраните отчёт файлом')}};
+$('rerp').onclick=async()=>{const R=rCollect();if(!(LS('kuus-erp-url')||'').trim()){say('Адрес MALMA ERP ещё не задан (раскройте «Отправленные отчёты и настройки»). Пока сохраните отчёт файлом или отправьте письмом.');return}
+ try{await erpSend(R);hist(R,'MALMA ERP');say('Отчёт отправлен в MALMA ERP','okc')}catch(e){const q=LS('kuus-rep-queue')||[];q.push(R);LS('kuus-rep-queue',q);rHist();say('Нет связи с ERP — отчёт сохранён в очередь и уйдёт автоматически, когда появится интернет (страница должна быть открыта).','wq')}};
+$('dn').addEventListener('change',()=>{$('rd').value=$('dn').value;rRender()});
+
+acts();norms();matsT('Все');dayInfo();rRender();flushQueue();lay();gantt();show('prep');loop();
 }
 </script>
 
